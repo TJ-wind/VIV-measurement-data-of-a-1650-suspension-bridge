@@ -75,6 +75,18 @@ def read_mat(path, columns):
     return pd.DataFrame(values, index=time, columns=columns)
 
 
+def skip_empty_grid_rows(frame):
+    """逐文件识别交替出现的全空行，保留实测时间戳和真正的缺测。"""
+    # 例如，50 Hz 加速度可能存放在 100 Hz 时间网格上。
+    # 只有全部通道的读数都落在同一组奇数行或偶数行，且通常每两行
+    # 有一次读数时，才跳过另一组空行。保留组内的 NaN 仍会让曲线断开。
+    rows = np.flatnonzero(frame.notna().any(axis=1))
+    if (len(rows) >= 3 and np.all(rows % 2 == rows[0] % 2)
+            and np.median(np.diff(rows)) == 2):
+        return frame.iloc[rows[0] % 2::2]
+    return frame
+
+
 def read_event(folder, suffix, columns, start=None, end=None):
     """按文件名顺序读取十分钟片段，缺失值及文件间的缺口不进行补齐。"""
     files = sorted(folder.glob(f"*_{suffix}.mat"))
@@ -90,6 +102,7 @@ def read_event(folder, suffix, columns, start=None, end=None):
         if end is not None and segment_start >= end:
             continue
         frame = read_mat(path, columns)
+        frame = skip_empty_grid_rows(frame)
         if start is not None:
             frame = frame.loc[frame.index >= start]
         if end is not None:
