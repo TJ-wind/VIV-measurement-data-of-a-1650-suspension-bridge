@@ -54,12 +54,11 @@ python plot_viv_event.py "2013_02_05_21_40_to_2013_02_06_04_00" --output figures
 
 ## 事件如何选取
 
-对六个竖向加速度通道按十分钟分段，逐一检查可用通道。识别时对加速度进行 1 Hz 低通滤波。若同一通道同时满足以下四项条件，则将该时段标记为候选涡振段。
+对六个竖向加速度通道按十分钟分段，逐一检查可用通道。识别时对加速度进行 1 Hz 低通滤波。若同一通道同时满足以下三项条件，则将该时段标记为候选涡振段。
 
 - 加速度功率谱密度（PSD）的最高峰与次高峰之比 $P_1/P_2 \ge 10$。
 - 最高峰对应的频率 $f_1 \ge 0.14$ Hz。
 - 由加速度均方根 $a_{\mathrm{RMS}}$ 估算的位移均方根 $d_{\mathrm{RMS}} = a_{\mathrm{RMS}}/(2\pi f_1)^2 > 1$ cm。
-- 加速度绝对值的平均值小于 45 cm/s²。
 
 合并后共得到 1,148 个候选事件，剔除 456 个核心时长不足 30 分钟的短事件，保留 692 个。
 
@@ -166,12 +165,11 @@ python plot_viv_event.py "2013_02_05_21_40_to_2013_02_06_04_00" --output figures
 
 ## How events were selected
 
-We divided the six vertical acceleration channels into ten-minute segments and evaluated each usable channel after low-pass filtering at 1 Hz. We flagged an interval as a candidate VIV segment if at least one channel met all four criteria below.
+We divided the six vertical acceleration channels into ten-minute segments and evaluated each usable channel after low-pass filtering at 1 Hz. We flagged an interval as a candidate VIV segment if at least one channel met all three criteria below.
 
 - The ratio of the highest to the second-highest peak in the acceleration power spectral density (PSD) was $P_1/P_2 \ge 10$.
 - The frequency of the highest peak was $f_1 \ge 0.14$ Hz.
 - The root-mean-square (RMS) displacement estimated from the RMS acceleration $a_{\mathrm{RMS}}$ was $d_{\mathrm{RMS}} = a_{\mathrm{RMS}}/(2\pi f_1)^2 > 1$ cm.
-- The mean absolute acceleration was below 45 cm/s².
 
 Grouping the candidate segments yielded 1,148 events. We excluded 456 events with a core duration of less than 30 minutes and retained 692.
 
