@@ -4,7 +4,7 @@
 SPDX-License-Identifier: CC-BY-NC-4.0
 
 本许可适用于本项目发布的全部风速与主梁加速度测量数据，包括仓库中的示例数据、通过 GitHub Releases 分发的事件数据压缩包，以及各压缩包内所有事件的 MAT 测量文件。
-完整数据集发布在 viv-data-v1 版本中，共 601 个 ZIP 压缩包。
+完整数据集发布在 viv-data-v1 版本中，共 692 个 ZIP 压缩包。
 https://github.com/TJ-wind/VIV-measurement-data-of-a-1650-suspension-bridge/releases/tag/viv-data-v1
 
 上述数据采用知识共享「署名—非商业性使用 4.0 协议国际版」（CC BY-NC 4.0）发布。
@@ -24,7 +24,7 @@ This license covers all wind and girder acceleration measurements published
 as part of this project. It includes the examples in the repository, all event
 data archives distributed through GitHub Releases, and the MAT measurement
 files for every event in those archives. The viv-data-v1 release contains
-601 ZIP archives of event data.
+692 ZIP archives of event data.
 https://github.com/TJ-wind/VIV-measurement-data-of-a-1650-suspension-bridge/releases/tag/viv-data-v1
 
 These data are licensed under the Creative Commons Attribution-NonCommercial
